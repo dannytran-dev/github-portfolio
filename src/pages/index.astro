@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const allProjects = await getCollection('projects');
+const sortByOrder = (a: (typeof allProjects)[number], b: (typeof allProjects)[number]) =>
+  b.data.order - a.data.order || b.data.date.valueOf() - a.data.date.valueOf();
+
+const professional = allProjects.filter((p) => p.data.category === 'professional').sort(sortByOrder);
+const personal = allProjects.filter((p) => p.data.category === 'personal').sort(sortByOrder);
+---
+
+<BaseLayout
+  title="Home"
+  description="Game developer portfolio — professional and personal projects, with write-ups and code."
+>
+  <section class="intro">
+    <h1>Danny Tran</h1>
+    <p>Game developer. I build tools, gameplay systems, and the occasional weird side project.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Professional</h2>
+    <div class="grid">
+      {professional.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="project-section">
+    <h2>Personal Projects</h2>
+    <div class="grid">
+      {personal.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding: 3rem 0 2rem;
+  }
+
+  .intro h1 {
+    font-size: 2.25rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .intro p {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    max-width: 640px;
+  }
+
+  .project-section {
+    margin-bottom: 3rem;
+  }
+
+  .project-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Pill from './Pill.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { title, thumbnail, pills, description, company } = project.data;
+---
+
+<a class="card" href={`${base}/projects/${project.id}`}>
+  <div class="thumb-wrap">
+    <Image src={thumbnail} alt={title} width={480} height={270} class="thumb" />
+  </div>
+  <div class="card-body">
+    <h3>{title}</h3>
+    <div class="pills">
+      {company && <Pill label={company} type="company" />}
+      {pills.map((pill) => (
+        <Pill label={pill.label} type={pill.type} />
+      ))}
+    </div>
+    <p class="description">{description}</p>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: block;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    color: var(--text);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .card:hover {
+    text-decoration: none;
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .thumb-wrap {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 1rem 1.1rem 1.25rem;
+  }
+
+  .card-body h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+</style>

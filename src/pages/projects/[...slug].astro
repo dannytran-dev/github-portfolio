@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pill from '../../components/Pill.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, thumbnail, pills, description, company, date } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="post">
+    <a class="back" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/`}>&larr; Back to projects</a>
+
+    <h1>{title}</h1>
+    <p class="meta">
+      {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
+    </p>
+
+    <div class="pills">
+      {company && <Pill label={company} type="company" />}
+      {pills.map((pill) => (
+        <Pill label={pill.label} type={pill.type} />
+      ))}
+    </div>
+
+    <Image src={thumbnail} alt={title} width={960} height={540} class="hero" />
+
+    <div class="content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    padding: 2.5rem 0 4rem;
+    max-width: 760px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    margin: 0 0 0.25rem;
+    font-size: 2rem;
+  }
+
+  .meta {
+    color: var(--text-dim);
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero {
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    width: 100%;
+  }
+
+  .content {
+    color: var(--text);
+  }
+
+  .content :global(h2) {
+    margin-top: 2rem;
+  }
+
+  .content :global(pre) {
+    border: 1px solid var(--border);
+  }
+
+  .content :global(p) {
+    color: var(--text);
+  }
+</style>

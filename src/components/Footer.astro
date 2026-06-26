@@ -1,0 +1,40 @@
+---
+const links = [
+  { href: 'https://github.com/dannytran-dev', label: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/your-linkedin-handle', label: 'LinkedIn' },
+  { href: 'mailto:danny.tran.developer@gmail.com', label: 'Email' },
+];
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>&copy; {new Date().getFullYear()} Danny Tran</span>
+    <div class="footer-links">
+      {links.map((link) => (
+        <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+      ))}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+    padding: 2rem 0;
+    color: var(--text-dim);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.25rem;
+  }
+</style>

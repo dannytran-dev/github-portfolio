@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const links = [
+  { href: 'mailto:danny.tran.developer@gmail.com', label: 'Email', value: 'danny.tran.developer@gmail.com' },
+  { href: 'https://github.com/dannytran-dev', label: 'GitHub', value: 'github.com/dannytran-dev' },
+  { href: 'https://www.linkedin.com/in/your-linkedin-handle', label: 'LinkedIn', value: 'linkedin.com/in/your-linkedin-handle' },
+];
+---
+
+<BaseLayout title="Contact" description="Get in touch with Danny Tran.">
+  <section class="contact">
+    <h1>Contact</h1>
+    <p>Feel free to reach out — happy to chat about game dev, opportunities, or projects.</p>
+    <ul class="links">
+      {links.map((link) => (
+        <li>
+          <span class="label">{link.label}</span>
+          <a href={link.href} target="_blank" rel="noopener noreferrer">{link.value}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    padding: 3rem 0;
+    max-width: 680px;
+  }
+
+  .contact h1 {
+    margin-bottom: 1rem;
+  }
+
+  .contact > p {
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .label {
+    display: inline-block;
+    width: 90px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+</style>

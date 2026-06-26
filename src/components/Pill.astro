@@ -1,0 +1,27 @@
+---
+import { pillColors, type PillType } from '../data/pillColors';
+
+interface Props {
+  label: string;
+  type: PillType;
+}
+
+const { label, type } = Astro.props;
+const colors = pillColors[type];
+---
+
+<span class="pill" style={`background-color:${colors.bg}; color:${colors.fg};`}>
+  {label}
+</span>
+
+<style>
+  .pill {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+</style>
