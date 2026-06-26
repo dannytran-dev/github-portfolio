@@ -12,10 +12,11 @@ const projects = defineCollection({
       pills: z.array(
         z.object({
           label: z.string(),
-          type: z.enum(['language', 'engine', 'company', 'tool']),
+          type: z.enum(['language', 'engine', 'company', 'tool', 'platform']),
         }),
       ),
-      thumbnail: image(),
+      thumbnail: image().optional(),
+      thumbnailGif: z.string().optional(),
       date: z.coerce.date(),
       order: z.number().default(0),
     }),

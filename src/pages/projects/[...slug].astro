@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, thumbnail, pills, description, company, date } = project.data;
+const { title, thumbnail, thumbnailGif, pills, description, company, date } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -33,7 +33,9 @@ const { Content } = await render(project);
       ))}
     </div>
 
-    <Image src={thumbnail} alt={title} width={960} height={540} class="hero" />
+    {thumbnailGif
+      ? <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${thumbnailGif}`} alt={title} class="hero" />
+      : <Image src={thumbnail!} alt={title} width={960} height={540} class="hero" />}
 
     <div class="content">
       <Content />
