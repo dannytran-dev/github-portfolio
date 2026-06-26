@@ -50,12 +50,13 @@ const { title, thumbnail, thumbnailGif, pills, description, company } = project.
   .thumb-wrap {
     aspect-ratio: 16 / 9;
     overflow: hidden;
+    background: var(--bg-elevated);
   }
 
   .thumb {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .card-body {
