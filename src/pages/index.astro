@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const allProjects = await getCollection('projects');
 const sortByOrder = (a: (typeof allProjects)[number], b: (typeof allProjects)[number]) =>
   b.data.order - a.data.order || b.data.date.valueOf() - a.data.date.valueOf();
@@ -16,8 +18,11 @@ const personal = allProjects.filter((p) => p.data.category === 'personal').sort(
   description="Game developer portfolio — professional and personal projects, with write-ups and code."
 >
   <section class="intro">
-    <h1>Danny Tran</h1>
-    <p>Game developer. I build tools, gameplay systems, and the occasional weird side project.</p>
+    <img class="avatar" src={`${base}/images/profile.png`} alt="Danny Tran" width="160" height="160" />
+    <div>
+      <h1>Hey There</h1>
+      <p>Versatile Programmer experienced in building scalable UI systems, animation pipelines, and gameplay tools across multiple platforms. A 2019 Ubisoft Finalist recognized for creating  efficient frameworks and optimized, user-focused experiences. Skilled in improving workflows through robust tools and clean technical design. Passionate about crafting intuitive interfaces and reliable systems that enhance both user experience and production efficiency.</p>
+    </div>
   </section>
 
   <section class="project-section">
@@ -37,7 +42,25 @@ const personal = allProjects.filter((p) => p.data.category === 'personal').sort(
 
 <style>
   .intro {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
     padding: 3rem 0 2rem;
+  }
+
+  .avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .intro {
+      flex-direction: column;
+      text-align: center;
+    }
   }
 
   .intro h1 {
@@ -48,7 +71,7 @@ const personal = allProjects.filter((p) => p.data.category === 'personal').sort(
   .intro p {
     color: var(--text-dim);
     font-size: 1.1rem;
-    max-width: 640px;
+    max-width: 820px;
   }
 
   .project-section {

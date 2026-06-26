@@ -13,30 +13,36 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, thumbnail, pills, description, company, date } = project.data;
+const { title, thumbnail, thumbnailGif, pills, description, company, date } = project.data;
 const { Content } = await render(project);
 ---
 
 <BaseLayout title={title} description={description}>
   <article class="post">
-    <a class="back" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/`}>&larr; Back to projects</a>
+    <div class="post-text">
+      <a class="back" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/`}>&larr; Back to projects</a>
 
-    <h1>{title}</h1>
-    <p class="meta">
-      {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
-    </p>
+      <h1>{title}</h1>
+      <p class="meta">
+        {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
+      </p>
 
-    <div class="pills">
-      {company && <Pill label={company} type="company" />}
-      {pills.map((pill) => (
-        <Pill label={pill.label} type={pill.type} />
-      ))}
+      <div class="pills">
+        {company && <Pill label={company} type="company" />}
+        {pills.map((pill) => (
+          <Pill label={pill.label} type={pill.type} />
+        ))}
+      </div>
     </div>
 
-    <Image src={thumbnail} alt={title} width={960} height={540} class="hero" />
+    {thumbnailGif
+      ? <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${thumbnailGif}`} alt={title} class="hero" />
+      : <Image src={thumbnail!} alt={title} width={960} height={540} class="hero" />}
 
-    <div class="content">
-      <Content />
+    <div class="post-text">
+      <div class="content">
+        <Content />
+      </div>
     </div>
   </article>
 </BaseLayout>
@@ -44,7 +50,11 @@ const { Content } = await render(project);
 <style>
   .post {
     padding: 2.5rem 0 4rem;
+  }
+
+  .post-text {
     max-width: 760px;
+    margin: 0 auto;
   }
 
   .back {
