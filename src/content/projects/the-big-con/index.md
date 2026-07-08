@@ -8,6 +8,10 @@ pills:
   - { label: "C#", type: language }
   - { label: "PC / Mac", type: platform }
 thumbnail: "./thumbnail.jpg"
+videoId: "Yzpq_KL8jpE"
+links:
+  - { label: "Learn More", url: "https://www.mightyyell.com/" }
+  - { label: "Steam", url: "https://store.steampowered.com/app/1139280/The_Big_Con/?curator_clanid=41646207" }
 date: 2024-03-01
 order: 3
 ---

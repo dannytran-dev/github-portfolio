@@ -10,6 +10,7 @@ pills:
   - { label: "React", type: tool }
   - { label: "In-Arena / Web", type: platform }
 thumbnailGif: "/images/gifs/tug-of-war.gif"
+videoId: "8R7veV2QAQ4"
 date: 2024-07-01
 order: 7
 ---
@@ -41,7 +42,7 @@ The look was bold and high-energy, on-brand for PlayStation, and had to read cle
 - Visual clarity maintained across that full range of display sizes
 
 ![Design detail](./design-2.png)
-![Design detail](./design-3.jpeg)
+![Design detail](./design-3.jpg)
 
 ## Challenges & Solutions
 
@@ -56,4 +57,4 @@ The hardest part was keeping multiple display types and thousands of simultaneou
 
 The game shipped successfully across all three displays and became one of MLSE's most popular projection-based activations, drawing over 10,000 active participants per night and a strong visibility boost for PlayStation.
 
-![Outcome](./outcome.jpeg)
+![Outcome](./outcome.jpg)

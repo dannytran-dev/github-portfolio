@@ -9,6 +9,9 @@ pills:
   - { label: "iPad / iPhone", type: platform }
   - { label: "Living Novel Platform", type: tool }
 thumbnail: "./thumbnail.jpg"
+videoId: "wVLBS1Nz-YE"
+links:
+  - { label: "Learn More", url: "https://reli.sh/games/project/weirdwood-manor-vol-1/" }
 date: 2024-05-01
 order: 5
 ---

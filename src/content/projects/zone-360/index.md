@@ -10,6 +10,8 @@ pills:
   - { label: "MySQL", type: tool }
   - { label: "VR", type: platform }
 thumbnail: "./thumbnail.png"
+links:
+  - { label: "Visit MyCampo", url: "https://www.mycampo.com/" }
 date: 2024-01-01
 order: 1
 ---
@@ -41,13 +43,13 @@ Zone 360 is an immersive VR training platform built by Vitruvian Sport Systems t
 - Color-coded performance indicators and motion graphics give intuitive feedback
 - Coaches get post-session dashboards for player metrics and positional review
 
-![Screenshot](./screenshot-1.jpeg)
-![Screenshot](./screenshot-2.jpeg)
-![Screenshot](./screenshot-3.jpeg)
-![Screenshot](./screenshot-4.jpeg)
-![Screenshot](./screenshot-5.jpeg)
-![Screenshot](./screenshot-6.jpeg)
-![Screenshot](./screenshot-7.jpeg)
+![Screenshot](./screenshot-1.jpg)
+![Screenshot](./screenshot-2.jpg)
+![Screenshot](./screenshot-3.jpg)
+![Screenshot](./screenshot-4.jpg)
+![Screenshot](./screenshot-5.jpg)
+![Screenshot](./screenshot-6.jpg)
+![Screenshot](./screenshot-7.jpg)
 
 ## Challenges & Solutions
 

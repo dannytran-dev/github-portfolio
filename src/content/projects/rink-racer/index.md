@@ -9,7 +9,11 @@ pills:
   - { label: "TypeScript", type: language }
   - { label: "React", type: tool }
   - { label: "In-Arena / Tailgate / Web", type: platform }
-thumbnail: "./thumbnail.jpeg"
+thumbnail: "./thumbnail.jpg"
+videoId: "MlgX8ueP8U4"
+extraVideoIds:
+  - "1ysQv02x5YY"
+  - "NLm930xYsZg"
 date: 2024-06-01
 order: 6
 ---
@@ -20,7 +24,7 @@ order: 6
 
 Rink Racer is a large-scale, projection-based racing game played live during Toronto Maple Leafs intermissions, presented by Scotiabank, Scene+, and Jackpot City. It turns the rink itself into a racetrack using projection, letting fans race each other in real time from anywhere in the arena. It runs as a fast 2-3 minute multiplayer session, designed to boost in-arena energy and sponsor visibility.
 
-![Rink Racer in action](./overview.jpeg)
+![Rink Racer in action](./overview.jpg)
 
 ## My Role
 
@@ -46,8 +50,8 @@ Rink Racer had to read clearly for tens of thousands of fans, both in the arena 
 
 ![Design detail](./design-1.png)
 ![Design detail](./design-2.png)
-![Design detail](./design-3.jpeg)
-![Design detail](./design-4.jpeg)
+![Design detail](./design-3.jpg)
+![Design detail](./design-4.jpg)
 ![Design detail](./design-5.png)
 
 ## Challenges & Solutions
